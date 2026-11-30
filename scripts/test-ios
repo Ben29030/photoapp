@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+SIM_UDID="$(python3 - <<'PY'
+import json, subprocess, sys
+
+raw = subprocess.check_output(["xcrun", "simctl", "list", "devices", "available", "-j"])
+devices_by_runtime = json.loads(raw).get("devices", {})
+iphone_devices = []
+for runtime, devices in devices_by_runtime.items():
+    if "iOS" not in runtime:
+        continue
+    for dev in devices:
+        if dev.get("isAvailable") and "iPhone" in dev.get("name", ""):
+            iphone_devices.append((dev.get("state") == "Booted", runtime, dev.get("name", ""), dev.get("udid", "")))
+
+if not iphone_devices:
+    sys.stderr.write("Kein verfuegbarer iPhone-Simulator gefunden.\n")
+    sys.exit(1)
+
+# Prefer an already-booted iPhone simulator, then newer iOS runtimes.
+iphone_devices.sort(key=lambda item: (item[0], item[1], item[2]), reverse=True)
+print(iphone_devices[0][3])
+PY
+)"
+
+exec xcodebuild test \
+  -project NaturalCamera.xcodeproj \
+  -scheme NaturalCamera \
+  -destination "id=$SIM_UDID" \
+  -quiet

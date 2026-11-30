@@ -13,8 +13,8 @@ Die vollständige Spezifikation und der Testplan stehen in [`product.md`](produc
 
 ## Aktueller Stand
 
-- **`NaturalCameraCore`** ([`Package.swift`](Package.swift)): Plattformübergreifender SwiftPM-Kern für die P0-Offline-Entwicklung (`NaturalPreset`, `RAWDeveloper`, `ImageExporter`, `DiagnosticRun`) inklusive Swift-Testing-Suite unter `Tests/NaturalCameraCoreTests/`.
-- **iOS-App & Hardware-Aufnahme**: Noch nicht angelegt; setzt `Xcode.app` mit iOS-SDK sowie reale Tests auf einem iPhone 16e voraus.
+- **`NaturalCameraCore`** ([`Package.swift`](Package.swift)): Plattformübergreifender SwiftPM-Kern für die P0-Offline-Entwicklung (`NaturalPreset`, `RAWDeveloper`, `ImageExporter`, `DiagnosticRun`) inklusive `natural-render`-CLI und Swift-Testing-Suite unter `Tests/NaturalCameraCoreTests/`.
+- **`NaturalCamera` iOS-App** ([`project.yml`](project.yml) / [`NaturalCamera.xcodeproj`](NaturalCamera.xcodeproj)): Minimale P0-SwiftUI-App unter `App/NaturalCamera/` (`CaptureCapabilities`, `CaptureService`, `CameraPreviewView`, `CaptureViewModel`, `ContentView`) mit Bayer-RAW-Auswahl (ohne ProRAW-/JPEG-Fallback), HEIF/JPEG-Exportvorschau, optionalem Original-DNG, DNG-Import/Neuentwicklung und Diagnose-Ansicht. Live-Kamera-Tests auf einem physischen iPhone 16e stehen noch aus.
 
 ## Projekt-Einstieg
 

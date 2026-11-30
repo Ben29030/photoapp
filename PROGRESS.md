@@ -5,28 +5,27 @@ Aktueller Übergabesnapshot, kein Ereignisprotokoll.
 ## Aktueller Stand
 
 - Update: 2026-11-30
-- Ziel / Scope: Xcode `27.2` + iOS-SDK/Simulator-Toolchain verifizieren und Projekt-Setup für den iOS-App-Start (P0 nach [`product.md`](product.md)) aktualisieren.
+- Ziel / Scope: P0-iOS-App-Gerüst (`NaturalCamera` über `XcodeGen` mit `CaptureCapabilities`, `CaptureService`, `CameraPreviewView`, `CaptureViewModel`, `ContentView` und `NaturalCameraAppTests`) auf Basis von `NaturalCameraCore` nach [`product.md`](product.md) umsetzen und in `./scripts/check` integrieren.
 - Arbeitsstatus: Technisch fertig
-- Letztes Ergebnis: `xcodes 2.2.1` installiert, aktives `Xcode 27.2` (`27B52`, `/Applications/Xcode-27.2.0.app/Contents/Developer`) samt `iOS 27.2` SDK und Simulator-Runtimes verifiziert sowie alle 6 Tests von `NaturalCameraCoreTests` erfolgreich auf dem `iPhone 17e` iOS-Simulator (`arm64-apple-ios17.0-simulator`) ausgeführt.
+- Letztes Ergebnis: `xcodegen 2.49.0` installiert, [`project.yml`](project.yml) + `NaturalCamera.xcodeproj` sowie die P0-SwiftUI-/`AVFoundation`-App unter `App/NaturalCamera/` und 3 Unit-Tests in `App/NaturalCameraTests/` erstellt; `./scripts/check` inkl. Device-SDK-Build (`generic/platform=iOS`) und Simulator-App-Tests (`./scripts/test-ios`) verifiziert.
 
 ## Verifikation
 
-- Geprüfter Stand: Commit `34a5f89` (`main` auf `origin/main`) plus Doku-Aktualisierung (`docs/setup.md`, `PROGRESS.md`).
+- Geprüfter Stand: Arbeitsbaum auf `main` (auf Basis von Commit `09a5c96`), bereit für Commit und Push nach abschließendem `./scripts/check`.
 - Pflichtprüfungen und Ergebnisse:
-  - `./scripts/check` unter `Xcode 27.2`: Exit-Code `0` (`gitleaks` `123.18 KB` ohne Leaks, `swift build` erfolgreich, `NaturalCameraCoreTests` 6/6 auf macOS bestanden).
-  - `xcodebuild test -scheme NaturalCameraCore-Package -destination 'platform=iOS Simulator,name=iPhone 17e'`: `** TEST SUCCEEDED **` (`6/6` Tests auf `iOS 27.2` Simulator bestanden).
-  - `xcode-select -p` / `xcodebuild -version` / `xcodebuild -showsdks` / `xcrun simctl list runtimes`: `Xcode 27.2 (27B52)`, `iphoneos27.2`, `iphonesimulator27.2` und `iOS 27.2` Simulator-Runtimes bestätigt.
-- Offene Prüflücken / Risiken (für nachfolgende Ausbaustufen):
-  - Noch kein physisches iPhone 16e über `xcrun xctrace list devices` sichtbar; kein iOS-App-Target (`CaptureService`, `CaptureCapabilities`, SwiftUI-Sucher) angelegt.
-  - Erweiterte P0-DNG-Motive (Tageslicht-Hauttöne, Außen-Gegenlicht, dunkler Innenraum, Laub/Fassade + Apple-Standardvergleich) stehen noch aus.
+  - `./scripts/check`: bestanden mit Exit-Code `0` (`gitleaks dir` `187.53 KB` ohne Leaks, `swift build` erfolgreich, `./scripts/test-swift` 6/6 bestanden, `xcodebuild build ... generic/platform=iOS CODE_SIGNING_ALLOWED=NO` ohne Warnungen bestanden, `./scripts/test-ios` 3/3 `NaturalCameraAppTests` bestanden).
+  - Ponytail-Review auf `App/NaturalCamera/`: Zoom-Lock-Fehlerbehandlung in `CaptureService.swift` nachgeschärft (`failEarly`, kein stilles Übergehen fehlgeschlagener `lockForConfiguration`-Aufrufe bei Zoom ≠ 1.0) und `TARGETED_DEVICE_FAMILY: "1"` + `UIRequiresFullScreen: YES` in `project.yml` gegen Orientierungs-Warnung ergänzt.
+- Offene Prüflücken / Risiken (für den nächsten Hardware-Schritt):
+  - `AVCaptureSession`, `AVCapturePhotoOutput.isBayerRAWPixelFormat`, `maxPhotoDimensions`, `maxBracketedCapturePhotoCount` und echte Live-DNG-Aufnahme konnten ohne gekoppeltes iPhone 16e im Simulator nicht am Sensor verifiziert werden (Simulator liefert kontrolliert `rearWideCameraUnavailable`).
+  - Für Device-Deployment muss in Xcode einmalig das persönliche Apple-Signing-Team im Target `NaturalCamera` gewählt werden.
 
 ## Geltende Freigaben
 
-- 2026-11-30: Nutzerfreigabe („mit brew“) für Installation von `xcodes` via Homebrew.
-- 2026-11-30: Frühere Freigaben (Repo `Ben29030/photoapp` öffentlich, `gitleaks`, `NaturalCameraCore` für P0) bestehen weiter.
+- 2026-11-30: Nutzerfreigabe („Ja“) für Installation von `xcodegen` und Anlage des minimalen P0-iOS-App-Targets (`NaturalCamera`).
+- 2026-11-30: Bestehende Freigaben (öffentliches Repo `Ben29030/photoapp`, `gitleaks`, `xcodes`, `NaturalCameraCore`).
 
 ## Nächster konkreter Schritt
 
-1. Kurzen P0-App-Plan (iOS-Target via `xcodegen` + `project.yml` oder `.xcodeproj`, `CaptureCapabilities` / `CaptureService` / SwiftUI-Sucher mit `NaturalCameraCore`) abstimmen und freigeben lassen, danach Gerätecheck auf dem iPhone 16e ausführen.
+1. `NaturalCamera.xcodeproj` in Xcode öffnen, persönliches Signing-Team setzen, auf dem iPhone 16e starten und die gemessenen `CaptureCapabilities`-Werte sowie die erste Live-Bayer-DNG-Aufnahme (inkl. `natural_v2`-Export und Vergleich zum Standardfoto) in [`test-results.md`](test-results.md) festhalten.
 
-Fertig, wenn: Das minimale P0-iOS-App-Target unter `xcodebuild` baut und am iPhone 16e den ersten Bayer-RAW-Fähigkeits- und Capture-Test dokumentiert.
+Fertig, wenn: Auf dem physischen iPhone 16e mindestens ein echtes Bayer-DNG samt HEIF- und JPEG-Export und Diagnosedaten aufgenommen, erneut entwickelt und in [`test-results.md`](test-results.md) abgenommen ist.

@@ -1,0 +1,477 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		195BD839E0C6638F056FAD81 /* NaturalCameraCore in Frameworks */ = {isa = PBXBuildFile; productRef = 993B4D3DB7419F4A6B472ED8 /* NaturalCameraCore */; };
+		41CF73D3B6BAEBD4C33BE0D8 /* NaturalCameraCore in Frameworks */ = {isa = PBXBuildFile; productRef = 2071379486A5AB5A29BFEF10 /* NaturalCameraCore */; };
+		4E99C54D49067F1D928013AD /* CaptureViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1BDBD065E746033D62F1E453 /* CaptureViewModel.swift */; };
+		5449A7944D3A65CFFE52F896 /* CaptureService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28AA00817D118C2DB3531634 /* CaptureService.swift */; };
+		79FD7A2D66461163923E68C2 /* CaptureCapabilities.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11A90FEEF98C729AE7B2E718 /* CaptureCapabilities.swift */; };
+		932E1F25FBC2C3CF1E9A9B5E /* CameraPreviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 225CBA1D8B920F339714CEED /* CameraPreviewView.swift */; };
+		A51A5E5363C484FDE31F0AA6 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B550205156F760104B501B7 /* ContentView.swift */; };
+		EAD694BD03F2AE4665A55EFA /* NaturalCameraAppTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34C24BA149B6C90744D76A85 /* NaturalCameraAppTests.swift */; };
+		FFA7BC77375694F7A9711677 /* NaturalCameraApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3AFA44638A27C89B60C6590 /* NaturalCameraApp.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		129AB68010B2E733F07A43EA /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 416C3AF42D9FCB53CC4DA465 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 369A26E26788B19C3993F478;
+			remoteInfo = NaturalCamera;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		11A90FEEF98C729AE7B2E718 /* CaptureCapabilities.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureCapabilities.swift; sourceTree = "<group>"; };
+		1B550205156F760104B501B7 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		1BDBD065E746033D62F1E453 /* CaptureViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureViewModel.swift; sourceTree = "<group>"; };
+		225CBA1D8B920F339714CEED /* CameraPreviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraPreviewView.swift; sourceTree = "<group>"; };
+		28AA00817D118C2DB3531634 /* CaptureService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureService.swift; sourceTree = "<group>"; };
+		34C24BA149B6C90744D76A85 /* NaturalCameraAppTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NaturalCameraAppTests.swift; sourceTree = "<group>"; };
+		55A6870760B31DB186793260 /* NaturalCameraAppTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = NaturalCameraAppTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		8E19B2ABB528BFFB59B4C11E /* photoapp */ = {isa = PBXFileReference; lastKnownFileType = folder; name = photoapp; path = .; sourceTree = SOURCE_ROOT; };
+		93AF9C71A9D5A69C405BCE7D /* NaturalCamera.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = NaturalCamera.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A3AFA44638A27C89B60C6590 /* NaturalCameraApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NaturalCameraApp.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		8231BD55CC8DA6C7279550B2 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				195BD839E0C6638F056FAD81 /* NaturalCameraCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DD9B7E1AC2207545800C566F /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				41CF73D3B6BAEBD4C33BE0D8 /* NaturalCameraCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		2D74BEC0EA0EC25F719FEF43 /* NaturalCameraTests */ = {
+			isa = PBXGroup;
+			children = (
+				34C24BA149B6C90744D76A85 /* NaturalCameraAppTests.swift */,
+			);
+			name = NaturalCameraTests;
+			path = App/NaturalCameraTests;
+			sourceTree = "<group>";
+		};
+		88CFC1DF3B475C30B22B2856 = {
+			isa = PBXGroup;
+			children = (
+				F5020DE61F566E4DF744FD1B /* NaturalCamera */,
+				2D74BEC0EA0EC25F719FEF43 /* NaturalCameraTests */,
+				B2F9CF551298563927AB909B /* Packages */,
+				F36E2F77708F933CA4C88974 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		B2F9CF551298563927AB909B /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				8E19B2ABB528BFFB59B4C11E /* photoapp */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+		F36E2F77708F933CA4C88974 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				93AF9C71A9D5A69C405BCE7D /* NaturalCamera.app */,
+				55A6870760B31DB186793260 /* NaturalCameraAppTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		F5020DE61F566E4DF744FD1B /* NaturalCamera */ = {
+			isa = PBXGroup;
+			children = (
+				225CBA1D8B920F339714CEED /* CameraPreviewView.swift */,
+				11A90FEEF98C729AE7B2E718 /* CaptureCapabilities.swift */,
+				28AA00817D118C2DB3531634 /* CaptureService.swift */,
+				1BDBD065E746033D62F1E453 /* CaptureViewModel.swift */,
+				1B550205156F760104B501B7 /* ContentView.swift */,
+				A3AFA44638A27C89B60C6590 /* NaturalCameraApp.swift */,
+			);
+			name = NaturalCamera;
+			path = App/NaturalCamera;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		369A26E26788B19C3993F478 /* NaturalCamera */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D8947B05A22FFABE0EAD39F9 /* Build configuration list for PBXNativeTarget "NaturalCamera" */;
+			buildPhases = (
+				490669CBE5853804A375A792 /* Sources */,
+				DD9B7E1AC2207545800C566F /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = NaturalCamera;
+			packageProductDependencies = (
+				2071379486A5AB5A29BFEF10 /* NaturalCameraCore */,
+			);
+			productName = NaturalCamera;
+			productReference = 93AF9C71A9D5A69C405BCE7D /* NaturalCamera.app */;
+			productType = "com.apple.product-type.application";
+		};
+		ED6C2DB85ECFF04CCA56061E /* NaturalCameraAppTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 10142F85AB92F0F6E96301AF /* Build configuration list for PBXNativeTarget "NaturalCameraAppTests" */;
+			buildPhases = (
+				F1B88F676134BDD046E0F85C /* Sources */,
+				8231BD55CC8DA6C7279550B2 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				C46B49496392F3DD4D04B992 /* PBXTargetDependency */,
+			);
+			name = NaturalCameraAppTests;
+			packageProductDependencies = (
+				993B4D3DB7419F4A6B472ED8 /* NaturalCameraCore */,
+			);
+			productName = NaturalCameraAppTests;
+			productReference = 55A6870760B31DB186793260 /* NaturalCameraAppTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		416C3AF42D9FCB53CC4DA465 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+				};
+			};
+			buildConfigurationList = 9EDC7C4EA719F453C1B91E17 /* Build configuration list for PBXProject "NaturalCamera" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 88CFC1DF3B475C30B22B2856;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				9833A8147DE648A6D5666085 /* XCLocalSwiftPackageReference "." */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = F36E2F77708F933CA4C88974 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				369A26E26788B19C3993F478 /* NaturalCamera */,
+				ED6C2DB85ECFF04CCA56061E /* NaturalCameraAppTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		490669CBE5853804A375A792 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				932E1F25FBC2C3CF1E9A9B5E /* CameraPreviewView.swift in Sources */,
+				79FD7A2D66461163923E68C2 /* CaptureCapabilities.swift in Sources */,
+				5449A7944D3A65CFFE52F896 /* CaptureService.swift in Sources */,
+				4E99C54D49067F1D928013AD /* CaptureViewModel.swift in Sources */,
+				A51A5E5363C484FDE31F0AA6 /* ContentView.swift in Sources */,
+				FFA7BC77375694F7A9711677 /* NaturalCameraApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F1B88F676134BDD046E0F85C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				EAD694BD03F2AE4665A55EFA /* NaturalCameraAppTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		C46B49496392F3DD4D04B992 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 369A26E26788B19C3993F478 /* NaturalCamera */;
+			targetProxy = 129AB68010B2E733F07A43EA /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		066969313F96192B1E49AE21 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				INFOPLIST_KEY_CFBundleDisplayName = "Natural Camera";
+				INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace = YES;
+				INFOPLIST_KEY_NSCameraUsageDescription = "Natural Camera benötigt Zugriff auf die rückseitige Hauptkamera zur Bayer-RAW-Aufnahme.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIFileSharingEnabled = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UIRequiresFullScreen = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.naturalcamera.prototype;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		37C91A5B49120417BCA35051 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				INFOPLIST_KEY_CFBundleDisplayName = "Natural Camera";
+				INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace = YES;
+				INFOPLIST_KEY_NSCameraUsageDescription = "Natural Camera benötigt Zugriff auf die rückseitige Hauptkamera zur Bayer-RAW-Aufnahme.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIFileSharingEnabled = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UIRequiresFullScreen = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.naturalcamera.prototype;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		4854482CCF4D60A79E291699 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		4EC35A9B0E6669BE249A8B71 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.naturalcamera.NaturalCameraAppTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/NaturalCamera.app/NaturalCamera";
+			};
+			name = Release;
+		};
+		5DAEF5333BC01F1EB1753A20 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		CCE4D1104B9C8CEA5836A6C6 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.naturalcamera.NaturalCameraAppTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/NaturalCamera.app/NaturalCamera";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		10142F85AB92F0F6E96301AF /* Build configuration list for PBXNativeTarget "NaturalCameraAppTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CCE4D1104B9C8CEA5836A6C6 /* Debug */,
+				4EC35A9B0E6669BE249A8B71 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		9EDC7C4EA719F453C1B91E17 /* Build configuration list for PBXProject "NaturalCamera" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4854482CCF4D60A79E291699 /* Debug */,
+				5DAEF5333BC01F1EB1753A20 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		D8947B05A22FFABE0EAD39F9 /* Build configuration list for PBXNativeTarget "NaturalCamera" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				37C91A5B49120417BCA35051 /* Debug */,
+				066969313F96192B1E49AE21 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		9833A8147DE648A6D5666085 /* XCLocalSwiftPackageReference "." */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = .;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		2071379486A5AB5A29BFEF10 /* NaturalCameraCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = NaturalCameraCore;
+		};
+		993B4D3DB7419F4A6B472ED8 /* NaturalCameraCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = NaturalCameraCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 416C3AF42D9FCB53CC4DA465 /* Project object */;
+}

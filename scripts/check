@@ -10,6 +10,8 @@ CHECKS=(
   "gitleaks dir --no-banner --redact ."
   "swift build"
   "./scripts/test-swift"
+  "xcodebuild build -project NaturalCamera.xcodeproj -scheme NaturalCamera -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO -quiet"
+  "./scripts/test-ios"
 )
 
 if [ "${#CHECKS[@]}" -eq 0 ]; then
