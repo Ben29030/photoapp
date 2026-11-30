@@ -8,9 +8,9 @@ Dieses Dokument hält den tatsächlich verifizierten Stand der Entwicklungsumgeb
 - **Sprache / Frameworks**: Swift 6 (`Apple Swift version 6.4.2`, `swift-tools-version: 6.0`), CoreImage (`CIRAWFilter`, `CIContext`), CoreGraphics, ImageIO, UniformTypeIdentifiers, Swift Testing (`Testing.framework`). Für das spätere iOS-App-Target zusätzlich SwiftUI, AVFoundation und Vision.
 - **Laufzeit / lokale Toolchain (verifiziert am 2026-11-30)**:
   - Host: macOS `27.2.1` (Build `26B131`, `arm64-apple-macosx27.2.0`)
-  - Aktives Entwicklerverzeichnis (`xcode-select -p`): `/Library/Developer/CommandLineTools`
-  - SDK in CommandLineTools: `MacOSX.sdk` (u. a. `CoreImage`, `ImageIO`, `UniformTypeIdentifiers`, `AVFoundation`, `SwiftUI`, `Vision`, `Testing.framework`)
-  - **Fehlend**: Vollständiges `Xcode.app` (weder `/Applications/Xcode*.app` noch `com.apple.dt.Xcode` gefunden; `xcodebuild` und `xcrun xctrace` scheitern, iOS-SDK und iOS-Simulator sind lokal nicht verfügbar)
+  - Aktives Entwicklerverzeichnis (`xcode-select -p`): `/Applications/Xcode-27.2.0.app/Contents/Developer`
+  - Xcode & SDKs: `Xcode 27.2` (`Build version 27B52`), `iOS 27.2` (`iphoneos27.2`), `Simulator - iOS 27.2` (`iphonesimulator27.2`), `macOS 27.2` (`macosx27.2`) sowie iOS-27.2-Simulator-Runtimes (getestet mit `iPhone 17e Simulator`)
+  - Physische Geräte (`xcrun xctrace list devices`): bisher nur Host-Mac sichtbar; kein physisches iPhone 16e angeschlossen/gekoppelt
 - **Paketmanager / Projektformat**:
   - Swift Package Manager (`Package.swift`, Modul `NaturalCameraCore` für `.iOS(.v17)` und `.macOS(.v14)`).
   - iOS-App-Projektdatei (`XcodeGen` `project.yml` oder `.xcodeproj`) wird erst angelegt, wenn `Xcode.app` verfügbar und ein App-Build prüfbar ist.
@@ -23,8 +23,8 @@ Dieses Dokument hält den tatsächlich verifizierten Stand der Entwicklungsumgeb
 ## Einrichtung und lokale Entwicklung
 
 - **Voraussetzungen / installierte Tools**:
-  - Verifiziert vorhanden: `git` (`/usr/bin/git`), `gh` (`/opt/homebrew/bin/gh`, angemeldet als `Ben29030`), `swift` (`/usr/bin/swift`), `gitleaks 8.30.1` (via `brew install gitleaks`), `uv`, `python3`, `brew`, `graphify 0.9.96`.
-  - Verifiziert fehlend: `Xcode.app` (mit iOS-SDK, Simulator, Signing-Tools), `xcodegen`, `swiftlint`, `swiftformat`.
+  - Verifiziert vorhanden: `git` (`/usr/bin/git`), `gh` (`/opt/homebrew/bin/gh`, angemeldet als `Ben29030`), `xcodebuild` (`Xcode 27.2`), `xcodes 2.2.1` (via `brew install xcodes`), `swift` (`/usr/bin/swift`), `gitleaks 8.30.1` (via `brew install gitleaks`), `uv`, `python3`, `brew`, `graphify 0.9.96`.
+  - Verifiziert fehlend (optional): `xcodegen`, `swiftlint`, `swiftformat`.
   - Lokale Git-Identität (nur im Repository `.git/config`): `Ben Burhop` (`77413293+Ben29030@users.noreply.github.com`).
 - **Build- und Test-Kommandos (SwiftPM-Kern)**:
   - `swift build`
@@ -41,9 +41,10 @@ Dieses Dokument hält den tatsächlich verifizierten Stand der Entwicklungsumgeb
 | Secret-Scan | `gitleaks dir --no-banner --redact .` (über `./scripts/check`) | `gitleaks` + `.gitleaks.toml` | Vor jedem Commit / Push | Verifiziert am 2026-11-30: `98.24 KB` gescannt, keine Leaks |
 | Build (Offline-Core) | `swift build` (über `./scripts/check`) | Swift 6 (`CommandLineTools` oder `Xcode.app`) | Bei Code-Änderungen | Verifiziert am 2026-11-30: Exit `0` |
 | Tests (Offline-Core) | `./scripts/test-swift` (über `./scripts/check`) | Swift 6 + `Testing.framework` | Bei Code-Änderungen | Verifiziert am 2026-11-30: 6/6 Tests bestanden (`NaturalCameraCoreTests`) |
+| Tests (Offline-Core, iOS-Simulator) | `xcodebuild test -scheme NaturalCameraCore-Package -destination 'platform=iOS Simulator,name=iPhone 17e'` | `Xcode 27.2` + `iOS 27.2` Simulator | Bei iOS-Plattform-Änderungen | Verifiziert am 2026-11-30: `** TEST SUCCEEDED **` (`6/6` Tests auf `arm64-apple-ios17.0-simulator`) |
 | Formatierung / Linting | Noch nicht eingerichtet (optional `swiftformat` / `swiftlint`) | Tool-Freigabe bei Bedarf | Optional / später festzulegen | Offen |
 | Echte Bayer-DNG-Entwicklung (P0) | `swift run natural-render <dng> [out_dir]` | Reale DNG-Testdatei vom Zielgerät | Für P0-Look- und Export-Abnahme | Verifiziert am 2026-11-30 mit iPhone-16e-DNG (`4032 × 3024` -> `3024 × 4032` HEIF/JPEG), siehe [`test-results.md`](../test-results.md) |
-| Build / UI (iOS-App) | Geplant: `xcodebuild` (iOS-SDK / Simulator) | Installiertes `Xcode.app` mit iOS-SDK | Sobald iOS-App-Target existiert | Blockiert (`Xcode.app` nicht installiert) |
+| Build / UI (iOS-App) | Geplant: `xcodebuild` für iOS-App-Target | Noch anzulegendes iOS-App-Target (`project.yml` / `.xcodeproj`) | Sobald iOS-App-Target existiert | Offen (Xcode `27.2` bereit, App-Target noch nicht angelegt) |
 | Hardware-Kamera-Prüfung | Manuelle Tests auf iPhone 16e laut `product.md` (`test-results.md`) | `Xcode.app`, Developer-Signing, physisches iPhone 16e | Für Abnahme P0–P2 | Offen (nicht durch Simulator ersetzbar) |
 
 ## Verzeichnisse und technische Grenzen
@@ -61,5 +62,5 @@ Dieses Dokument hält den tatsächlich verifizierten Stand der Entwicklungsumgeb
 
 ## Offene Setup-Punkte
 
-1. **Xcode.app & iOS-SDK**: Vollständiges `Xcode.app` installieren und über `xcode-select` aktivieren, um das iOS-App-Target (inkl. `xcodegen` falls gewünscht) anzulegen und `CaptureService` / `CaptureCapabilities` / SwiftUI-Sucher zu bauen.
-2. **Test-DNGs / iPhone 16e**: Echte Bayer-DNGs vom iPhone 16e bereitstellen oder nach `Xcode.app`-Setup den minimalen Capture-Pfad am Gerät prüfen.
+1. **iOS-App-Target & Projektgenerator**: Nach Freigabe des P0-App-Plans das SwiftUI-/`AVFoundation`-App-Target anlegen (z. B. via `xcodegen` + `project.yml`) und mit `NaturalCameraCore` verknüpfen.
+2. **Geräte-Setup (iPhone 16e) & DNG-Testset**: Physisches iPhone 16e für Developer-Signing/Deployment koppeln und weitere Testmotive laut `product.md` aufnehmen.
