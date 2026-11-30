@@ -37,7 +37,7 @@ Dieses Dokument hält den tatsächlich verifizierten Stand der Entwicklungsumgeb
 
 | Prüfart | Befehl / Methode | Voraussetzungen | Wann verpflichtend? | Verifikationsstand / Bezug |
 | --- | --- | --- | --- | --- |
-| Gemeinsamer Prüfeinstieg | `./scripts/check` | `gitleaks`, Swift 6 | Vor jedem Abschluss / Push und in CI | Lokal verifiziert am 2026-11-30: Exit `0`; GitHub-CI-Lauf `46378757318` nicht gestartet (GitHub-Billing/Spending-Limit auf `macos-15`) |
+| Gemeinsamer Prüfeinstieg | `./scripts/check` | `gitleaks`, Swift 6 | Vor jedem Abschluss / Push und in CI | Lokal verifiziert am 2026-11-30 (Exit `0`) und in GitHub CI auf `macos-15` (Run `46381827967`, `success` auf Commit `c08275d`) |
 | Secret-Scan | `gitleaks dir --no-banner --redact .` (über `./scripts/check`) | `gitleaks` + `.gitleaks.toml` | Vor jedem Commit / Push | Verifiziert am 2026-11-30: `98.24 KB` gescannt, keine Leaks |
 | Build (Offline-Core) | `swift build` (über `./scripts/check`) | Swift 6 (`CommandLineTools` oder `Xcode.app`) | Bei Code-Änderungen | Verifiziert am 2026-11-30: Exit `0` |
 | Tests (Offline-Core) | `./scripts/test-swift` (über `./scripts/check`) | Swift 6 + `Testing.framework` | Bei Code-Änderungen | Verifiziert am 2026-11-30: 6/6 Tests bestanden (`NaturalCameraCoreTests`) |
@@ -52,7 +52,7 @@ Dieses Dokument hält den tatsächlich verifizierten Stand der Entwicklungsumgeb
 - **Absicherung (`.claude/settings.json`)**:
   - Sperrt `Read` für `.env`, `.env.local`, `.env.*.local`, `secrets/**`, `*.p12`, `*.pem`, `*.mobileprovision` und fragt vor `git push`, `gh pr *` und `rm -rf *` nach.
   - **Grenze**: Diese Regeln gelten nur für die genannten Claude-Code-Toolmuster; Shell-Aufrufe wie `cat .env` umgehen beispielsweise eine `Read`-Regel. Harte Grenzen müssen durch Dateirechte und Host-/Sandbox-Isolation durchgesetzt werden. Andere Agenten nutzen eigene System-/Workspace-Grenzen.
-- **Externe Datenflüsse**: Keine Cloud-Anbindung in der App (`product.md`). GitHub-Push erfolgt nur in das freigegebene private Repository `Ben29030/photoapp`.
+- **Externe Datenflüsse**: Keine Cloud-Anbindung in der App (`product.md`). GitHub-Push erfolgt in das gemäß Nutzerfreigabe öffentliche Repository `Ben29030/photoapp`.
 
 ## Tool-Integrationen
 

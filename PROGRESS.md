@@ -5,33 +5,29 @@ Aktueller Übergabesnapshot, kein Ereignisprotokoll.
 ## Aktueller Stand
 
 - Update: 2026-11-30
-- Ziel / Scope: M0 nach `docs/agent/bootstrap.md` sowie P0-Offline-Kern `NaturalCameraCore` und ersten realen Bayer-DNG-Render-Test nach [`product.md`](product.md) durchführen.
-- Arbeitsstatus: Blockiert
-- Letztes Ergebnis: Erstes echtes Bayer-DNG vom iPhone 16e (`4032 × 3024`, iOS `27.2.1`) erfolgreich über `RAWDeveloper` und `ImageExporter` zu sRGB-HEIF und JPEG entwickelt (`test-results.md`). Auf Basis des A/B-Vergleichs wurden `detailAmount` ergänzt, `NaturalPreset.naturalV2` kalibriert und das `natural-render`-CLI (`Sources/NaturalRenderCLI/`) ergänzt. Remote-CI bleibt durch das GitHub-Account-Billing blockiert; lokale Änderungen nach `8177bdb` wurden daher nicht gepusht.
+- Ziel / Scope: M0 nach `docs/agent/bootstrap.md` sowie P0-Offline-Kern `NaturalCameraCore`, `natural-render`-CLI und ersten realen Bayer-DNG-Render-Test nach [`product.md`](product.md) abschließen.
+- Arbeitsstatus: Technisch fertig
+- Letztes Ergebnis: M0 (`gitleaks`, `.gitleaks.toml`, `scripts/check`, `scripts/test-swift`, `.github/workflows/check.yml`, `.gitignore`, `.claude/settings.json`, `README.md`, `docs/setup.md`) und P0-Offline-Kern (`NaturalCameraCore` mit `NaturalPreset.naturalV1`/`naturalV2`, `RAWDeveloper`, `ImageExporter`, `DiagnosticRun` sowie `natural-render` CLI) fertiggestellt und lokal wie in GitHub Actions (`macos-15`) verifiziert; Repository `Ben29030/photoapp` gemäß Nutzeranweisung öffentlich gestellt.
 
 ## Verifikation
 
-- Geprüfter Stand: Basis-Commit `8177bdb` (`main` auf `origin/main`) plus lokale, noch uncommittete Änderungen (`Package.swift`, `Sources/NaturalCameraCore/NaturalPreset.swift`, `Sources/NaturalCameraCore/RAWDeveloper.swift`, `Sources/NaturalRenderCLI/NaturalRenderCLI.swift`, `Tests/NaturalCameraCoreTests/NaturalCameraCoreTests.swift`, `.gitignore`, `docs/setup.md`, `test-results.md`, `PROGRESS.md`).
+- Geprüfter Stand: Commit `c08275d` (`main` auf `origin/main` in `https://github.com/Ben29030/photoapp`), ergänzt um die anschließende Doku-Aktualisierung (`docs/setup.md`, `PROGRESS.md`).
 - Pflichtprüfungen und Ergebnisse:
-  - `./scripts/check`: bestanden mit Exit-Code `0` (`gitleaks dir` ohne Leaks auf `104.64 KB`, `swift build` inkl. `natural-render` erfolgreich, `NaturalCameraCoreTests` 6/6 Tests bestanden).
-  - `swift run natural-render <iPhone-16e-DNG> <scratch>`: `natural_v1` (`4032x3024` -> `3024x4032`, HEIC `5,030,149 B`, JPG `3,610,425 B`) und `natural_v2` (`4032x3024` -> `3024x4032`, HEIC `4,914,531 B`, JPG `3,519,238 B`) verifiziert, siehe [`test-results.md`](test-results.md).
-  - GitHub Actions Workflow `Check` (Run `46378757318` auf `macos-15`): wegen GitHub-Billing/Spending-Limit nicht gestartet.
-- Offene Prüflücken / Risiken:
-  - **CI-Blocker**: `.github/workflows/check.yml` läuft auf GitHub wegen Billing/Spending-Limit auf privaten Runnern nicht an.
-  - Weitere P0-Testmotive (Tageslicht-Hauttöne, Außen-Gegenlicht, dunkler Innenraum, Laub/Fassade sowie Vergleich zum Apple-Standardfoto) stehen noch aus.
-  - Kein iOS-App-Target und kein Live-Capture-Test (`Xcode.app` fehlt lokal).
-
-## Blocker und offene Entscheidungen
-
-- **GitHub Actions Billing/Spending-Limit** blockiert die Ausführung von `.github/workflows/check.yml` auf `Ben29030/photoapp` (Run `46378757318`).
+  - `./scripts/check` (`gitleaks dir --no-banner --redact .`, `swift build`, `./scripts/test-swift`): lokal mit Exit-Code `0` bestanden (`gitleaks` ohne Leaks, `swift build` inkl. `natural-render` erfolgreich, `NaturalCameraCoreTests` 6/6 bestanden).
+  - `gitleaks git --no-banner --redact`: `2` Commits (`8177bdb`, `c08275d`) ohne Befunde.
+  - GitHub Actions Workflow `Check` (Run `46381827967` auf `macos-15` für `c08275d`): bestanden (`success` in `50s`).
+  - P0-Real-DNG-Lauf (`swift run natural-render <iPhone-16e-DNG>`): verifiziert (`4032 × 3024` -> aufrecht `3024 × 4032` sRGB HEIC/JPEG für `natural_v1` und `natural_v2`, Details in [`test-results.md`](test-results.md)).
+- Offene Prüflücken / Risiken (für nachfolgende Ausbaustufen):
+  - Erweiterte P0-DNG-Motive (Tageslicht-Hauttöne, Außen-Gegenlicht, dunkler Innenraum, Laub/Fassade sowie Direktvergleich zum Apple-Standardfoto) stehen noch aus.
+  - Das spätere iOS-App-Target (`CaptureService`, `CaptureCapabilities`, SwiftUI-Sucher) sowie P1 (`Natural HDR`) und P2 (`Natural Detail 24`) setzen noch `Xcode.app` (mit iOS-SDK/Simulator) und Live-Tests am iPhone 16e voraus.
 
 ## Geltende Freigaben
 
-- 2026-11-30: Nutzerfreigabe („Ja“) für Installation von `gitleaks` (und optional `xcodegen`), Anlage/Push des privaten GitHub-Repositorys `Ben29030/photoapp` sowie Einrichtung des SwiftPM-Kernpakets `NaturalCameraCore` für P0.
+- 2026-11-30: Nutzerfreigabe („Ja“) für Installation von `gitleaks`, Anlage/Push von `Ben29030/photoapp` sowie Einrichtung von `NaturalCameraCore` für P0.
+- 2026-11-30: Nutzeranweisung („Öffentlich stellen“) für die Sichtbarkeitsänderung von `Ben29030/photoapp` auf `public`.
 
 ## Nächster konkreter Schritt
 
-1. Entscheidung zu GitHub-Actions-Billing bzw. einer Prüfausnahme für Remote-CI einholen und den geprüften Stand lokal committen/pushen.
-2. Bei Bedarf weitere DNGs (z. B. Tageslicht/Hauttöne/Vergleichs-HEIC der Apple-Kamera) mit `swift run natural-render` gegen `naturalV2` vergleichen; iOS-App-Gerüst anlegen, sobald `Xcode.app` installiert ist.
+1. Weiteres P0-Vergleichsmaterial testen (z. B. Tageslicht-Hauttöne / Außen-Gegenlicht mit DNG + Apple-Standardfoto über `swift run natural-render`) oder nach Installation von `Xcode.app` das iOS-App-Gerüst (`CaptureService` / `CaptureCapabilities` / SwiftUI-Sucher) für den ersten iPhone-16e-Gerätecheck anlegen.
 
-Fertig, wenn: M0-CI geklärt ist und P0 sowohl mit dem erweiterten DNG-Testset als auch am echten iPhone 16e verifiziert ist.
+Fertig, wenn: Für den nächsten Schritt (erweitertes DNG-Set oder iOS-App-Gerüst mit `Xcode.app`) eigene Akzeptanzkriterien und Pflichtprüfungen festgelegt und verifiziert sind.
