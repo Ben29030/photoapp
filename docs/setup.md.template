@@ -1,0 +1,56 @@
+# Setup – Ausfüllvorlage
+
+Diese Datei ist eine Strukturhilfe, kein verifiziertes Setup. Bei tatsächlichem Bedarf als `docs/setup.md` übernehmen und anhand des Repositorys ausfüllen. Bestätigte Angaben und offene Punkte unterscheiden. Unbekannte Befehle nicht erfinden; Platzhalter weder ausführen noch als Nachweis werten. Nur `docs/setup.md` projektspezifisch aktuell halten.
+
+## Projekt und Stack
+
+- Projektziel / Zielplattform: Noch festzulegen.
+- Sprache / Framework: Noch zu prüfen.
+- Laufzeit / Version: Noch zu prüfen.
+- Paketmanager / Version / Lockfile: Noch zu prüfen.
+- Relevante Manifest-, Skript- und CI-Dateien: Noch zu prüfen.
+
+## Einrichtung und lokale Entwicklung
+
+- Voraussetzungen / benötigte Berechtigungen: Noch zu prüfen.
+- Installations- / Setup-Kommandos: Noch zu ermitteln und zu verifizieren.
+- Startkommando / lokale Entwicklung: Noch zu ermitteln und zu verifizieren.
+- Konfiguration: Nur Variablennamen und künstliche Platzhalter dokumentieren; keine Secrets. Echte `.env`-Dateien und Secret-Stores nicht ohne ausdrücklichen Auftrag lesen oder ändern.
+
+## Prüfkommandos
+
+`./scripts/check` führt die Pflichtprüfungen gemeinsam aus; die Tabelle dokumentiert sie. Für jede Prüfart Anwendbarkeit, Voraussetzungen und Pflichtauslöser bestimmen. Befehle möglichst aus vorhandenen Projektskripten und CI ableiten. „Nicht anwendbar“ begründen; unbekannte oder fehlende Prüfungen bleiben offen. Scheitert ein Befehl, Ergebnis und Ursache dokumentieren, nicht als erfolgreich verifiziert markieren.
+
+| Prüfart | Befehl / Methode | Voraussetzungen | Wann verpflichtend? | Verifikationsstand / Bezug |
+| --- | --- | --- | --- | --- |
+| Setup / Basisprüfung | Noch zu ermitteln | Noch offen | Noch festzulegen | Nicht geprüft |
+| Formatierung | Noch zu ermitteln | Noch offen | Noch festzulegen | Nicht geprüft |
+| Linting | Noch zu ermitteln | Noch offen | Noch festzulegen | Nicht geprüft |
+| Typprüfung | Noch zu ermitteln | Noch offen | Noch festzulegen | Nicht geprüft |
+| Tests | Noch zu ermitteln | Noch offen | Noch festzulegen | Nicht geprüft |
+| Build | Noch zu ermitteln | Noch offen | Noch festzulegen | Nicht geprüft |
+
+Integrations-, Sicherheits- und Performance-Prüfungen nur bei Bedarf ergänzen. Tatsächliche Ausführung dem Commit und gegebenenfalls geänderten Arbeitsbaum sowie dem Zeitpunkt zuordnen. Dauerhafte Kommandos stehen hier; Ergebnisse des aktuellen Arbeitspakets in `PROGRESS.md` nicht als zweite Befehlsquelle pflegen.
+
+## Verzeichnisse und technische Grenzen
+
+- Generierte / ausgeschlossene Verzeichnisse: Noch zu bestimmen.
+- `.gitignore`: Vorhandene Regeln erhalten, projektspezifische Artefakte ergänzen, künstliche `.env.example` nicht versehentlich ausschließen.
+- Sandbox-, Dateisystem-, Netzwerk- und Tool-Berechtigungen: Noch zu prüfen.
+- Sensible Scan-Ausschlüsse / erlaubte externe Datenflüsse: Noch zu klären. Dieses Dokument erteilt keine Freigabe.
+
+## Tool-Integrationen – nur bei tatsächlichem Bedarf
+
+Nicht benötigte Detailfelder entfernen. Das bevorzugte Profil und dessen Freigabe-/Fallback-Regeln stehen in `docs/agent/tools.md`.
+
+- Tool / Version oder exakter Commit:
+- Host / Integrationsart / Konfiguration:
+- Quelle der geladenen Skill-Anweisungen:
+- Tatsächliche Funktionsprüfung / Ergebnis / geprüfter Stand:
+- Datenfluss / Scanumfang / Ausschlüsse / Freigabebezug:
+- Bei Graphify: primärer Abfrageweg und Graphbezug / Aktualitäts- und Abdeckungslücken:
+- Einschränkungen / Fallback:
+
+## Offene Setup-Punkte
+
+Nur tatsächlich offene Fragen aufführen; keine vollständige Einrichtung oder bestandene Prüfung aus dieser Vorlage ableiten.

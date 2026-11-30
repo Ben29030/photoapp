@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+CLT_TESTING_PLUGINS="/Library/Developer/CommandLineTools/usr/lib/swift/host/plugins/testing"
+if [ "$(xcode-select -p 2>/dev/null || true)" = "/Library/Developer/CommandLineTools" ] && [ -d "$CLT_TESTING_PLUGINS" ]; then
+  # CommandLineTools alone omits the TestingMacros plugin search path needed by Swift Testing.
+  exec swift test -Xswiftc -plugin-path -Xswiftc "$CLT_TESTING_PLUGINS"
+fi
+
+exec swift test

@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# Einziger Einstieg für die Projektprüfungen; Agenten und CI rufen denselben Befehl auf.
+# Exit 0: alle Prüfungen bestanden. Exit 1: mindestens eine fehlgeschlagen. Exit 2: nicht konfiguriert.
+set -uo pipefail
+cd "$(dirname "$0")/.." || exit 2
+
+# Hier nur tatsächlich geprüfte Befehle eintragen, einer je Zeile. Beispielformat:
+#   "npm run lint"
+CHECKS=(
+  "gitleaks dir --no-banner --redact ."
+  "swift build"
+  "./scripts/test-swift"
+)
+
+if [ "${#CHECKS[@]}" -eq 0 ]; then
+  echo "scripts/check: Keine Prüfungen konfiguriert. Das ist kein bestandener Test." >&2
+  echo "Prüfungen in CHECKS eintragen, siehe docs/agent/bootstrap.md." >&2
+  exit 2
+fi
+
+failed=0
+for check in "${CHECKS[@]}"; do
+  echo "==> $check"
+  if bash -c "$check"; then
+    echo "BESTANDEN: $check"
+  else
+    echo "FEHLGESCHLAGEN: $check" >&2
+    failed=1
+  fi
+done
+exit "$failed"

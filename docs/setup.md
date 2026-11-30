@@ -1,0 +1,65 @@
+# Setup – Natural Camera für iPhone (`photoapp`)
+
+Dieses Dokument hält den tatsächlich verifizierten Stand der Entwicklungsumgebung, aktive Prüfkommandos sowie offene Voraussetzungen fest (Struktur nach `docs/setup.md.template`).
+
+## Projekt und Stack
+
+- **Projektziel / Zielplattform**: iOS-Kamera-App als Machbarkeitsprototyp für das Referenzgerät **iPhone 16e** (rückseitige 1×-Fusion-Hauptkamera), Spezifikation in [`product.md`](../product.md).
+- **Sprache / Frameworks**: Swift 6 (`Apple Swift version 6.4.2`, `swift-tools-version: 6.0`), CoreImage (`CIRAWFilter`, `CIContext`), CoreGraphics, ImageIO, UniformTypeIdentifiers, Swift Testing (`Testing.framework`). Für das spätere iOS-App-Target zusätzlich SwiftUI, AVFoundation und Vision.
+- **Laufzeit / lokale Toolchain (verifiziert am 2026-11-30)**:
+  - Host: macOS `27.2.1` (Build `26B131`, `arm64-apple-macosx27.2.0`)
+  - Aktives Entwicklerverzeichnis (`xcode-select -p`): `/Library/Developer/CommandLineTools`
+  - SDK in CommandLineTools: `MacOSX.sdk` (u. a. `CoreImage`, `ImageIO`, `UniformTypeIdentifiers`, `AVFoundation`, `SwiftUI`, `Vision`, `Testing.framework`)
+  - **Fehlend**: Vollständiges `Xcode.app` (weder `/Applications/Xcode*.app` noch `com.apple.dt.Xcode` gefunden; `xcodebuild` und `xcrun xctrace` scheitern, iOS-SDK und iOS-Simulator sind lokal nicht verfügbar)
+- **Paketmanager / Projektformat**:
+  - Swift Package Manager (`Package.swift`, Modul `NaturalCameraCore` für `.iOS(.v17)` und `.macOS(.v14)`).
+  - iOS-App-Projektdatei (`XcodeGen` `project.yml` oder `.xcodeproj`) wird erst angelegt, wenn `Xcode.app` verfügbar und ein App-Build prüfbar ist.
+- **Relevante Manifest-, Skript- und CI-Dateien**:
+  - [`Package.swift`](../Package.swift), `Sources/NaturalCameraCore/*.swift`, `Tests/NaturalCameraCoreTests/*.swift`
+  - [`scripts/check`](../scripts/check), [`scripts/test-swift`](../scripts/test-swift), [`.gitleaks.toml`](../.gitleaks.toml)
+  - [`.github/workflows/check.yml`](../.github/workflows/check.yml) (läuft auf `macos-15`, installiert `gitleaks` bei Bedarf über Homebrew und ruft `./scripts/check` auf)
+  - [`.gitignore`](../.gitignore), [`.claude/settings.json`](../.claude/settings.json)
+
+## Einrichtung und lokale Entwicklung
+
+- **Voraussetzungen / installierte Tools**:
+  - Verifiziert vorhanden: `git` (`/usr/bin/git`), `gh` (`/opt/homebrew/bin/gh`, angemeldet als `Ben29030`), `swift` (`/usr/bin/swift`), `gitleaks 8.30.1` (via `brew install gitleaks`), `uv`, `python3`, `brew`, `graphify 0.9.96`.
+  - Verifiziert fehlend: `Xcode.app` (mit iOS-SDK, Simulator, Signing-Tools), `xcodegen`, `swiftlint`, `swiftformat`.
+  - Lokale Git-Identität (nur im Repository `.git/config`): `Ben Burhop` (`77413293+Ben29030@users.noreply.github.com`).
+- **Build- und Test-Kommandos (SwiftPM-Kern)**:
+  - `swift build`
+  - `./scripts/test-swift` (übergibt unter `/Library/Developer/CommandLineTools` automatisch `-Xswiftc -plugin-path -Xswiftc /Library/Developer/CommandLineTools/usr/lib/swift/host/plugins/testing`, da CommandLineTools allein `TestingMacros` nicht im Standardsuchpfad lädt; unter `Xcode.app` läuft direkt `swift test`)
+- **Konfiguration**: Aktuell keine Umgebungsvariablen oder `.env`-Dateien erforderlich; App arbeitet gemäß `product.md` rein lokal ohne Backend.
+
+## Prüfkommandos
+
+`./scripts/check` ist der gemeinsame Einstieg für Agenten und CI.
+
+| Prüfart | Befehl / Methode | Voraussetzungen | Wann verpflichtend? | Verifikationsstand / Bezug |
+| --- | --- | --- | --- | --- |
+| Gemeinsamer Prüfeinstieg | `./scripts/check` | `gitleaks`, Swift 6 | Vor jedem Abschluss / Push und in CI | Verifiziert am 2026-11-30: Exit `0` |
+| Secret-Scan | `gitleaks dir --no-banner --redact .` (über `./scripts/check`) | `gitleaks` + `.gitleaks.toml` | Vor jedem Commit / Push | Verifiziert am 2026-11-30: `98.24 KB` gescannt, keine Leaks |
+| Build (Offline-Core) | `swift build` (über `./scripts/check`) | Swift 6 (`CommandLineTools` oder `Xcode.app`) | Bei Code-Änderungen | Verifiziert am 2026-11-30: Exit `0` |
+| Tests (Offline-Core) | `./scripts/test-swift` (über `./scripts/check`) | Swift 6 + `Testing.framework` | Bei Code-Änderungen | Verifiziert am 2026-11-30: 6/6 Tests bestanden (`NaturalCameraCoreTests`) |
+| Formatierung / Linting | Noch nicht eingerichtet (optional `swiftformat` / `swiftlint`) | Tool-Freigabe bei Bedarf | Optional / später festzulegen | Offen |
+| Echte Bayer-DNG-Entwicklung (P0) | Testlauf mit echtem iPhone-16e-Bayer-DNG | Reale DNG-Testdatei vom Zielgerät | Für P0-Abnahme | Offen (bisher nur Fehlerpfade und synthetische Export-Tests) |
+| Build / UI (iOS-App) | Geplant: `xcodebuild` (iOS-SDK / Simulator) | Installiertes `Xcode.app` mit iOS-SDK | Sobald iOS-App-Target existiert | Blockiert (`Xcode.app` nicht installiert) |
+| Hardware-Kamera-Prüfung | Manuelle Tests auf iPhone 16e laut `product.md` (`test-results.md`) | `Xcode.app`, Developer-Signing, physisches iPhone 16e | Für Abnahme P0–P2 | Offen (nicht durch Simulator ersetzbar) |
+
+## Verzeichnisse und technische Grenzen
+
+- **Generierte / ausgeschlossene Verzeichnisse (`.gitignore`)**: `.build/`, `.swiftpm/`, `DerivedData/`, `xcuserdata/`, `*.xcuserstate`, `build/`, `*.ipa`, `*.dSYM*`, `graphify-out/`, `.claude/settings.local.json`, lokale Secret-Dateien (`.env`, `.env.local`, `.env.*.local`, `*.p12`, `*.pem`, `*.mobileprovision`). `.env.example` wird nicht ausgeschlossen.
+- **Absicherung (`.claude/settings.json`)**:
+  - Sperrt `Read` für `.env`, `.env.local`, `.env.*.local`, `secrets/**`, `*.p12`, `*.pem`, `*.mobileprovision` und fragt vor `git push`, `gh pr *` und `rm -rf *` nach.
+  - **Grenze**: Diese Regeln gelten nur für die genannten Claude-Code-Toolmuster; Shell-Aufrufe wie `cat .env` umgehen beispielsweise eine `Read`-Regel. Harte Grenzen müssen durch Dateirechte und Host-/Sandbox-Isolation durchgesetzt werden. Andere Agenten nutzen eigene System-/Workspace-Grenzen.
+- **Externe Datenflüsse**: Keine Cloud-Anbindung in der App (`product.md`). GitHub-Push erfolgt nur in das freigegebene private Repository `Ben29030/photoapp`.
+
+## Tool-Integrationen
+
+- **Ponytail**: Skill unter `~/.agents/skills/ponytail/SKILL.md` gelesen und bei `NaturalCameraCore` angewendet (minimaler P0-Umfang ohne iOS-App-/Capture-Stubs; Review deckte fehlenden Non-RAW-Schutz in `CIRAWFilter` auf, behoben über `supportedDecoderVersions`-Prüfung + Test).
+- **Graphify**: `/Users/benburhop/.local/bin/graphify` (`graphify 0.9.96`) vorhanden, für die kleine M0-/Core-Basis aktuell nicht eingesetzt (Fallback: direktes Quellcode-Review).
+
+## Offene Setup-Punkte
+
+1. **Xcode.app & iOS-SDK**: Vollständiges `Xcode.app` installieren und über `xcode-select` aktivieren, um das iOS-App-Target (inkl. `xcodegen` falls gewünscht) anzulegen und `CaptureService` / `CaptureCapabilities` / SwiftUI-Sucher zu bauen.
+2. **Test-DNGs / iPhone 16e**: Echte Bayer-DNGs vom iPhone 16e bereitstellen oder nach `Xcode.app`-Setup den minimalen Capture-Pfad am Gerät prüfen.

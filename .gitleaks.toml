@@ -1,0 +1,10 @@
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Ignore Swift/Xcode build outputs and Git internals"
+paths = [
+  '''^\.build/''',
+  '''^DerivedData/''',
+  '''^\.git/''',
+]
