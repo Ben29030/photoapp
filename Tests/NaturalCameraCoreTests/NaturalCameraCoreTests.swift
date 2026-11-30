@@ -4,15 +4,17 @@ import ImageIO
 import Testing
 @testable import NaturalCameraCore
 
-@Test func presetNaturalV1DefaultsAreVersionedAndCodable() throws {
-    let preset = NaturalPreset.naturalV1
-    #expect(preset.id == "natural")
-    #expect(preset.version == 1)
-    #expect(preset.saturation < 1.0)
+@Test func presetDefaultsAreVersionedAndCodable() throws {
+    for (preset, expectedVersion) in [(NaturalPreset.naturalV1, 1), (NaturalPreset.naturalV2, 2)] {
+        #expect(preset.id == "natural")
+        #expect(preset.version == expectedVersion)
+        #expect(preset.saturation < 1.0)
 
-    let encoded = try JSONEncoder().encode(preset)
-    let decoded = try JSONDecoder().decode(NaturalPreset.self, from: encoded)
-    #expect(decoded == preset)
+        let encoded = try JSONEncoder().encode(preset)
+        let decoded = try JSONDecoder().decode(NaturalPreset.self, from: encoded)
+        #expect(decoded == preset)
+    }
+    #expect(NaturalPreset.naturalV2.detailAmount == 0.25)
 }
 
 @Test func rawDeveloperRejectsEmptyAndNonRawInputs() throws {

@@ -37,12 +37,12 @@ Dieses Dokument hält den tatsächlich verifizierten Stand der Entwicklungsumgeb
 
 | Prüfart | Befehl / Methode | Voraussetzungen | Wann verpflichtend? | Verifikationsstand / Bezug |
 | --- | --- | --- | --- | --- |
-| Gemeinsamer Prüfeinstieg | `./scripts/check` | `gitleaks`, Swift 6 | Vor jedem Abschluss / Push und in CI | Verifiziert am 2026-11-30: Exit `0` |
+| Gemeinsamer Prüfeinstieg | `./scripts/check` | `gitleaks`, Swift 6 | Vor jedem Abschluss / Push und in CI | Lokal verifiziert am 2026-11-30: Exit `0`; GitHub-CI-Lauf `46378757318` nicht gestartet (GitHub-Billing/Spending-Limit auf `macos-15`) |
 | Secret-Scan | `gitleaks dir --no-banner --redact .` (über `./scripts/check`) | `gitleaks` + `.gitleaks.toml` | Vor jedem Commit / Push | Verifiziert am 2026-11-30: `98.24 KB` gescannt, keine Leaks |
 | Build (Offline-Core) | `swift build` (über `./scripts/check`) | Swift 6 (`CommandLineTools` oder `Xcode.app`) | Bei Code-Änderungen | Verifiziert am 2026-11-30: Exit `0` |
 | Tests (Offline-Core) | `./scripts/test-swift` (über `./scripts/check`) | Swift 6 + `Testing.framework` | Bei Code-Änderungen | Verifiziert am 2026-11-30: 6/6 Tests bestanden (`NaturalCameraCoreTests`) |
 | Formatierung / Linting | Noch nicht eingerichtet (optional `swiftformat` / `swiftlint`) | Tool-Freigabe bei Bedarf | Optional / später festzulegen | Offen |
-| Echte Bayer-DNG-Entwicklung (P0) | Testlauf mit echtem iPhone-16e-Bayer-DNG | Reale DNG-Testdatei vom Zielgerät | Für P0-Abnahme | Offen (bisher nur Fehlerpfade und synthetische Export-Tests) |
+| Echte Bayer-DNG-Entwicklung (P0) | `swift run natural-render <dng> [out_dir]` | Reale DNG-Testdatei vom Zielgerät | Für P0-Look- und Export-Abnahme | Verifiziert am 2026-11-30 mit iPhone-16e-DNG (`4032 × 3024` -> `3024 × 4032` HEIF/JPEG), siehe [`test-results.md`](../test-results.md) |
 | Build / UI (iOS-App) | Geplant: `xcodebuild` (iOS-SDK / Simulator) | Installiertes `Xcode.app` mit iOS-SDK | Sobald iOS-App-Target existiert | Blockiert (`Xcode.app` nicht installiert) |
 | Hardware-Kamera-Prüfung | Manuelle Tests auf iPhone 16e laut `product.md` (`test-results.md`) | `Xcode.app`, Developer-Signing, physisches iPhone 16e | Für Abnahme P0–P2 | Offen (nicht durch Simulator ersetzbar) |
 

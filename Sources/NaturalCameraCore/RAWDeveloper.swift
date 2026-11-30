@@ -115,6 +115,9 @@ public struct RAWDeveloper: Sendable {
         if let contrastAmount = preset.contrastAmount, filter.isContrastSupported {
             filter.contrastAmount = contrastAmount
         }
+        if let detailAmount = preset.detailAmount, filter.isDetailSupported {
+            filter.detailAmount = detailAmount
+        }
         if filter.isLuminanceNoiseReductionSupported {
             filter.luminanceNoiseReductionAmount = preset.luminanceNoiseReduction
         }

@@ -13,10 +13,18 @@ let package = Package(
             name: "NaturalCameraCore",
             targets: ["NaturalCameraCore"]
         ),
+        .executable(
+            name: "natural-render",
+            targets: ["NaturalRenderCLI"]
+        ),
     ],
     targets: [
         .target(
             name: "NaturalCameraCore"
+        ),
+        .executableTarget(
+            name: "NaturalRenderCLI",
+            dependencies: ["NaturalCameraCore"]
         ),
         .testTarget(
             name: "NaturalCameraCoreTests",

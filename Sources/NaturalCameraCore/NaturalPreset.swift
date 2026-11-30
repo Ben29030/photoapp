@@ -11,6 +11,7 @@ public struct NaturalPreset: Codable, Equatable, Sendable {
     public let boostShadowAmount: Float
     public let localToneMapAmount: Float?
     public let contrastAmount: Float?
+    public let detailAmount: Float?
     public let saturation: Float
     public let luminanceNoiseReduction: Float
     public let colorNoiseReduction: Float
@@ -26,6 +27,7 @@ public struct NaturalPreset: Codable, Equatable, Sendable {
         boostShadowAmount: Float,
         localToneMapAmount: Float? = nil,
         contrastAmount: Float? = nil,
+        detailAmount: Float? = nil,
         saturation: Float,
         luminanceNoiseReduction: Float,
         colorNoiseReduction: Float,
@@ -40,6 +42,7 @@ public struct NaturalPreset: Codable, Equatable, Sendable {
         self.boostShadowAmount = boostShadowAmount
         self.localToneMapAmount = localToneMapAmount
         self.contrastAmount = contrastAmount
+        self.detailAmount = detailAmount
         self.saturation = saturation
         self.luminanceNoiseReduction = luminanceNoiseReduction
         self.colorNoiseReduction = colorNoiseReduction
@@ -57,8 +60,27 @@ public struct NaturalPreset: Codable, Equatable, Sendable {
         boostShadowAmount: 0.95,
         localToneMapAmount: 0.15,
         contrastAmount: 0.25,
+        detailAmount: nil,
         saturation: 0.92,
         luminanceNoiseReduction: 0.15,
+        colorNoiseReduction: 0.45,
+        sharpness: 0.15
+    )
+
+    /// Refined from initial iPhone 16e Bayer DNG render tests to retain bright highlights while preserving shadow depth.
+    public static let naturalV2 = NaturalPreset(
+        id: "natural",
+        version: 2,
+        exposureEV: -0.15,
+        neutralTemperature: nil,
+        neutralTint: nil,
+        boostAmount: 0.90,
+        boostShadowAmount: 0.65,
+        localToneMapAmount: 0.45,
+        contrastAmount: 0.15,
+        detailAmount: 0.25,
+        saturation: 0.93,
+        luminanceNoiseReduction: 0.12,
         colorNoiseReduction: 0.45,
         sharpness: 0.15
     )
